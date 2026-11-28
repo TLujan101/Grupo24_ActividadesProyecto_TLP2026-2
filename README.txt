@@ -158,7 +158,7 @@ apariencia visual con cabeza especial y cola multicolor.
            ^^^ ^^^           ^^^ ^^^           ^^^ ^^^           ^^^ ^^^
 
 Lore
-¡La guerra estalla! Es 1914 eres el comandante de una división de tanques, 
+¡La guerra continua! Es 1918 y eres el comandante de una división de tanques, 
 debes avanzar hasta la gran ciudad del imperio por los campos y llevar a 
 cabo el asedio, el imperio se caracteriza por llevar una gran producción de 
 tanques, incluso las malas bocas hablan de un tal Final Boss, un mega tanque
