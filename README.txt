@@ -209,9 +209,9 @@ y daño; acierta tus disparos hasta derrotarlo para ganar la partida.
                    X||                              ||    %
 
 Lore
-Eres un maestro constructor Ruso, el dia de hoy tu misión es simple,
+Eres un maestro constructor, el dia de hoy tu misión es simple,
 ordenar las piezas de manera correcta para que tu proyecto de puente
-pueda llevarse a cabo, eliminando paredes innecesarias pero evitando llegar tan 
+pueda llevarse a cabo, eliminando paredes innecesarias, pero evitando llegar tan 
 arriba, el puente podría caer.
 
 ¿De qué va el juego?
@@ -261,7 +261,7 @@ terrible, tu misión esta vez, sera construir una gran Catedral en el
 centro de Moscú, Iván quiere un edificio multicolor, pero tampoco quiere
 gastar demasiado en la construcción, por lo tanto debes eliminar muros 
 innecesarios para la construccíón, Iván te enviara ayudas si logras avanzar
-correctamente, sino, Iván es despiadado, así que ten cuidado.
+correctamente, pero Iván es despiadado, así que ten cuidado.
 
 ¿De qué va el juego?
 Retoma la jugabilidad clásica de Tetris y la expande con mayor variedad 
