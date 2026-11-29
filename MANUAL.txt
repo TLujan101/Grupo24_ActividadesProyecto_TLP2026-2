@@ -1,1 +1,125 @@
+===============================================================================
+===============================================================================
 
+         ____                  _____        ____                  _       
+        / ___|_ __ ___  __ _  |_   _|   _  |  _ \ _ __ ___  _ __ (_) ___  
+       | |   | '__/ _ \/ _` |   | || | | | | |_) | '__/ _ \| '_ \| |/ _ \ 
+       | |___| | |  __/ (_| |   | || |_| | |  __/| | | (_) | |_) | | (_) |
+        \____|_|  \___|\__,_|   |_| \__,_| |_|   |_|  \___/| .__/|_|\___/ 
+                                                           |_|         
+                                _                  
+                               | |_   _  ___  __ _  ___  
+                            _  | | | | |/ _ \/ _` |/ _ \ 
+                           | |_| | |_| |  __/ (_| | (_) |
+                            \___/ \__,_|\___|\__, |\___/ 
+                                             |___/       
+
+===============================================================================
+===============================================================================
+================================================================================
+              MANUAL DE USUARIO TECNICO (MANUAL.txt) - BRICKGAMESVI
+      Como anadir un nuevo juego al ecosistema y usar etiquetas avanzadas
+================================================================================
+
+1. PROPOSITO DEL MANUAL TECNICO
+--------------------------------------------------------------------------------
+Este documento explica como agregar un nuevo juego al ecosistema BrickGamesVI
+y como aprovechar las etiquetas avanzadas definidas en la gramatica, el
+compilador (compiler.py) y el motor polimorfico (runtime.py), manteniendo la
+retrocompatibilidad con los juegos existentes.
+
+
+2. COMO ANADIR UN NUEVO JUEGO AL ECOSISTEMA
+--------------------------------------------------------------------------------
+Para incorporar un nuevo juego sin romper los anteriores, sigue este flujo:
+
+  1) Definir la estructura y reglas en el archivo fuente (.brick):
+     Crea tu archivo dentro del directorio de juegos (por ejemplo, games/) y
+     declara la configuracion base del juego (modo/tipo, dimensiones de la
+     cuadricula, velocidades, formas/entidades y reglas o eventos).
+
+  2) Validar o extender las reglas gramaticales (BNF y compiler.py):
+     Verifica que las palabras clave y bloques que uses esten contemplados en
+     la gramatica BNF correspondiente y en el parser de compiler.py. Si
+     introduces una etiqueta o bloque nuevo, el compilador debe reconocerlo y
+     guardarlo en el JSON intermedio, asignando valores por defecto cuando
+     algun atributo no este presente en otros archivos.
+
+  3) Conectar el comportamiento en el motor (runtime.py):
+     Asegurate de que runtime.py identifique el tipo o configuracion del juego
+     y ejecute su logica de dibujo, movimiento, colisiones o estados sin
+     alterar el comportamiento de los modos ya existentes.
+
+  4) Registrar / probar en el lanzador y el menu:
+     Coloca el archivo en la ubicacion esperada por el lanzador (./jugar) y
+     verifica que aparezca y compile/ejecute correctamente al seleccionarlo.
+
+
+3. USO DE ETIQUETAS Y CARACTERISTICAS AVANZADAS
+--------------------------------------------------------------------------------
+A continuacion se describe como emplear las etiquetas y conceptos avanzados
+del lenguaje evolucionado (ajusta los nombres exactos si tu gramatica usa
+mayusculas, dos puntos o sintaxis particular en tu .brick):
+
+  * Color (personalizacion visual y por entidad):
+    Permite definir colores para piezas, segmentos, enemigos, proyectiles o
+    entidades en el archivo .brick (por ejemplo, codigos hexadecimales como
+    #FF5733 o nombres soportados), evitando colores fijos en el codigo de
+    Python y permitiendo variaciones visuales segun tipo, resistencia o estado.
+
+  * Chance (probabilidad ponderada):
+    Permite asignar pesos o probabilidades de aparicion a figuras, elementos o
+    spawns dentro del archivo .brick. El motor utiliza estos pesos para que
+    ciertas piezas o eventos salgan con mayor o menor frecuencia en lugar de
+    una seleccion uniforme pura.
+
+  * Niveles (LEVELS / dificultad y comportamiento progresivo):
+    Permite definir distintos niveles o configuraciones dentro del juego (por
+    ejemplo, modos con distinta velocidad de tick, presencia de obstaculos o
+    penalizaciones, reglas visuales especiales o transiciones de dificultad),
+    asignando un nivel por defecto cuando el archivo .brick no los especifique.
+
+  * HP (puntos de vida / resistencia y entidades especiales):
+    Permite asignar puntos de vida o resistencia a entidades clave (como el
+    jugador, tanques enemigos o un Final Boss / entidad mayor), descontando
+    puntos ante impactos y gestionando recuperacion, derrota o victoria al
+    llegar a cero, junto con eventos o umbrales de puntaje cuando aplique.
+
+  * Otras etiquetas / extensiones (rotaciones, Power-Ups, proyectiles, eventos):
+    - Rotaciones y formas: definicion de estados de rotacion coherentes o
+      formas geometricas adicionales segun el tipo de juego.
+    - Power-Ups y items: definicion de objetos especiales, condiciones de
+      aparicion y efectos temporales o de recuperacion.
+    - Combate / eventos: definicion de proyectiles, avance automatico,
+      colisiones y disparadores por puntaje o condicion.
+
+
+4. BUENAS PRACTICAS DE RETROCOMPATIBILIDAD Y DEPURACION
+--------------------------------------------------------------------------------
+  - No rompas archivos anteriores: si agregas etiquetas nuevas, haz que sean
+    opcionales o tengan valores por defecto en compiler.py y runtime.py para
+    que juegos antiguos o minimalistas sigan compilando y corriendo.
+  - Revisa los .bnf y los .brick de ejemplo: usalos como plantilla para
+    respetar delimitadores, bloques y orden esperado por el parser.
+  - Distingue errores de compilacion (sintaxis/gramatica) de errores de
+    ejecucion/logica (reglas o valores que producen un comportamiento no
+    deseado en partida).
+
+                       ,----------------,              ,---------,
+                  ,-----------------------,          ,"        ,"|
+                ,"                      ,"|        ,"        ,"  |
+               +-----------------------+  |      ,"        ,"    |
+               |  .-----------------.  |  |     +---------+      |
+               |  |                 |  |  |     | -==----'|      |
+               |  |                 |  |  |     |         |      |
+               |  |                 |  |  |/----|`---=    |      |
+               |  |                 |  |  |   ,/|==== ooo |      ;
+               |  |                 |  |  |  // |(((( [33]|    ,"
+               |  `-----------------'  |," .;'| |((((     |  ,"
+               +-----------------------+  ;;  | |         |,"     
+                  /_)______________(_/  //'   | +---------+
+             ___________________________/___  `,
+            /  oooooooooooooooo  .o.  oooo /,   \,"-----------
+           / ==ooooooooooooooo==.o.  ooo= //   ,`\--{)B     ,"
+          /_==__==========__==_ooo__ooo=_/'   /___________,"
+          `-----------------------------'
