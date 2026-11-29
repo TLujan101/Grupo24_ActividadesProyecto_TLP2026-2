@@ -15,6 +15,8 @@ BrickScript, traduciendo juegos definidos en archivos .brick a JSON y e
 jecutándolos en Tkinter con retrocompatibilidad entre las versiones clásicas,
 las nuevas ediciones ampliadas y el combate de tanques.
 
+ENLACE A VIDEOPRUEBA DEL PAQUETE COMPLETO: 
+
 ================================= Instalación =================================
 
 Para jugar necesitas contar con Python 2.7 (no es compatible con Python 3 o 
