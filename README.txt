@@ -24,7 +24,10 @@ superior) y tener habilitada la librería gráfica Tkinter (en Windows suele
 requerir que el componente Tcl/Tk esté incluido en tu instalador de Python 2.7,
 y en Linux instalar el paquete correspondiente como python-tk); puedes 
 comprobarlo ejecutando python -c "import Tkinter; print 'Tkinter listo'" en la 
-terminal y luego ubicar la carpeta del proyecto en tu equipo.
+terminal y luego ubicar la carpeta del proyecto en tu equipo. El paquete tiene
+un peso aproximado de 628kb o 0.63mb, por lo que se puede almacenar incluso en 
+un disquete de 3.5 pulgadas y 1.44mb (Hardware usado universalmente para el 
+almacenamiento a finales de los 80s y en los 90s).
 
 ================================== Ejecución ==================================
 
