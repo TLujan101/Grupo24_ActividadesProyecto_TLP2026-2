@@ -73,13 +73,13 @@ movimiento de la serpiente en la cuadrícula.
 - Dinámica: Recoge las frutas evitando chocar contra los límites del tablero o 
 contra el propio cuerpo de la serpiente, ya que un impacto termina la partida.
 
-================================= Snake Evolved ================================
+================================= Snake Remake ================================
               
-          _____            _              _            ._     
-         | ____|_    _____| |_   _____  __| |          `.  \                                               
-         |  _| \ \ / / _ \| \ \ / / _ \/ _` |            \  \
-         | |___ \ V / (_) | |\ V /  __/ (_| |             .  \
-         |_____| \_/ \___/|_| \_/ \___|\__,_|             :   .
+  ____                      _                          . .
+ |  _ \ ___ _ __ ___   __ _| | _____                   `.  \  
+ | |_) / _ \ '_ ` _ \ / _` | |/ / _ \                    \  \
+ |  _ <  __/ | | | | | (_| |   <  __/                     .  \
+ |_| \_\___|_| |_| |_|\__,_|_|\_\___|                     :   .
                                                           |    .
                                                           |    :
                                                           |    |
